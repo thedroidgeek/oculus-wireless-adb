@@ -8,12 +8,42 @@ Since the ADB TLS port is random each time, mDNS discovery is used in order to d
 
 From there, you can either use that port (if your ADB client was already authorized), or you can enable the old TCP mode on port 5555 (requires a computer for first set up).
 
-### Installation commands
+##  Installation
 
-```
+Download the release package
+
+### 1. Install and grant permissions
+
+Connect oculus with USB Cable
+
+```sh
 adb install app-debug.apk
 adb shell pm grant tdg.oculuswirelessadb android.permission.WRITE_SECURE_SETTINGS
 ```
+
+### 2. Open App on Quest
+
+You will find it under "Unknown sources".  
+Run and ENABLE the first switch.
+
+### 2. Enable wireless on host
+
+On the host, run:
+
+```sh
+adb tcpip 5555
+```
+
+### 3. On Quest enable second option
+
+### 4. ?
+
+
+- Disconnect cable.
+- ?
+
+
+----
 
 - After ADB wireless is enabled, [a python script](script/) can be used on an authorized computer to automatically discover and connect to the device (without the need for tcpip mode).
 
