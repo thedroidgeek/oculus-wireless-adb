@@ -32,6 +32,7 @@ class MainActivity : AppCompatActivity() {
 
     private var activationSwitch: Switch? = null
     private var tcpipModeCheckBox: CheckBox? = null
+    private var startOnBootCheckBox: CheckBox? = null
     private var adbStatusTextView: TextView? = null
     private var adbDiscovery: JmDNSAdbDiscovery? = null
 
@@ -46,6 +47,7 @@ class MainActivity : AppCompatActivity() {
 
         activationSwitch = findViewById(R.id.switch1)
         tcpipModeCheckBox = findViewById(R.id.checkBox1)
+        startOnBootCheckBox = findViewById(R.id.checkBox2)
         adbStatusTextView = findViewById(R.id.textview1)
 
         mAdbPath = "${applicationInfo.nativeLibraryDir}/libadb.so"
@@ -69,6 +71,19 @@ class MainActivity : AppCompatActivity() {
         // load tcpip mode setting
         val sharedPref = getPreferences(Context.MODE_PRIVATE)
         tcpipModeCheckBox!!.isChecked = sharedPref!!.getBoolean("tcpip_mode", false)
+
+        // load start-on-boot setting; off by default, since re-enabling ADB over
+        // the network on every boot should be an explicit choice
+        startOnBootCheckBox!!.isChecked = sharedPref.getBoolean("start_on_boot", false)
+
+        // persisted as soon as it is toggled, independently of the activation
+        // switch, so BootReceiver sees it even if ADB is never toggled again
+        startOnBootCheckBox!!.setOnClickListener {
+            with(getPreferences(Context.MODE_PRIVATE)!!.edit()) {
+                putBoolean("start_on_boot", startOnBootCheckBox!!.isChecked)
+                apply()
+            }
+        }
 
 
         /*
